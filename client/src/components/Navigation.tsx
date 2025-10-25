@@ -2,7 +2,6 @@ import { Button } from "@/components/ui/button";
 import { Moon, Sun, Menu } from "lucide-react";
 import { useTheme } from "./ThemeProvider";
 import { useState } from "react";
-import { Link } from "wouter";
 
 export function Navigation() {
   const { theme, toggleTheme } = useTheme();
@@ -16,18 +15,20 @@ export function Navigation() {
     }
   };
 
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
-          <Link href="/">
-            <a className="flex items-center gap-2" data-testid="link-home">
-              <div className="w-8 h-8 bg-primary rounded-md flex items-center justify-center">
-                <span className="text-primary-foreground font-bold text-sm">RVC</span>
-              </div>
-              <span className="font-bold text-lg">Carbon Foam</span>
-            </a>
-          </Link>
+          <button onClick={scrollToTop} className="flex items-center gap-2" data-testid="link-home">
+            <div className="w-8 h-8 bg-primary rounded-md flex items-center justify-center">
+              <span className="text-primary-foreground font-bold text-sm">RVC</span>
+            </div>
+            <span className="font-bold text-lg">Carbon Foam</span>
+          </button>
 
           <div className="hidden md:flex items-center gap-8">
             <button 
