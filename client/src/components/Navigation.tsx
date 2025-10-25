@@ -24,18 +24,18 @@ export function Navigation() {
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           <Link href="/">
-            <a className="flex items-center gap-2" data-testid="link-home">
+            <button className="flex items-center gap-2" data-testid="link-home">
               <div className="w-8 h-8 bg-gradient-to-br from-primary to-chart-2 rounded-md flex items-center justify-center shadow-lg">
                 <span className="text-white font-bold text-sm">RVC</span>
               </div>
               <span className="font-bold text-lg">Carbon Foam</span>
-            </a>
+            </button>
           </Link>
 
           <div className="hidden md:flex items-center gap-8">
             {navItems.map((item) => (
               <Link key={item.path} href={item.path}>
-                <a 
+                <button 
                   className={`text-sm font-medium transition-colors ${
                     isActive(item.path) 
                       ? 'text-primary' 
@@ -44,7 +44,7 @@ export function Navigation() {
                   data-testid={`button-nav-${item.label.toLowerCase()}`}
                 >
                   {item.label}
-                </a>
+                </button>
               </Link>
             ))}
           </div>
@@ -84,7 +84,7 @@ export function Navigation() {
             <div className="flex flex-col gap-4">
               {navItems.map((item) => (
                 <Link key={item.path} href={item.path}>
-                  <a 
+                  <button 
                     onClick={() => setMobileMenuOpen(false)}
                     className={`text-sm font-medium transition-colors text-left ${
                       isActive(item.path) 
@@ -94,7 +94,7 @@ export function Navigation() {
                     data-testid={`button-mobile-${item.label.toLowerCase()}`}
                   >
                     {item.label}
-                  </a>
+                  </button>
                 </Link>
               ))}
             </div>
